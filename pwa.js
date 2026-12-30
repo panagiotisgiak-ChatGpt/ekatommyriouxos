@@ -63,3 +63,34 @@
     finally{if(!refreshRequested)update.disabled=false;}
   });
 })();
+
+/* Share the stable standalone URL, even while offline. */
+(() => {
+  const button=document.getElementById('share-game');
+  const dialog=document.getElementById('share-dialog');
+  const field=document.getElementById('share-url');
+  const share=document.getElementById('share-native');
+  const copy=document.getElementById('share-copy');
+  const close=document.getElementById('share-close');
+  const status=document.getElementById('share-status');
+  const url=field.value;
+  share.hidden=typeof navigator.share!=='function';
+  button.addEventListener('click',()=>{status.textContent='';dialog.showModal();close.focus();});
+  close.addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('close',()=>button.focus());
+  share.addEventListener('click',async()=>{
+    try{await navigator.share({title:'Ο Εκατομμυριούχος των Γνώσεων',url});status.textContent='';}
+    catch(e){if(e.name!=='AbortError')status.textContent='Η κοινοποίηση δεν είναι διαθέσιμη. Αντίγραψε τον σύνδεσμο.';}
+  });
+  copy.addEventListener('click',async()=>{
+    try{
+      if(!navigator.clipboard?.writeText)throw Error('clipboard unavailable');
+      await navigator.clipboard.writeText(url);
+      status.textContent='✓ Ο σύνδεσμος αντιγράφηκε.';
+    }catch{
+      field.focus();field.select();field.setSelectionRange(0,field.value.length);
+      try{if(document.execCommand('copy')){status.textContent='✓ Ο σύνδεσμος αντιγράφηκε.';return;}}catch{}
+      status.textContent='Ο σύνδεσμος επιλέχθηκε. Αντίγραψέ τον από το μενού.';
+    }
+  });
+})();

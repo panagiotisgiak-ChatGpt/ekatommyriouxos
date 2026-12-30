@@ -1,6 +1,6 @@
 'use strict';
 // Bump both this version and the release documentation on every deployment.
-const VERSION='1.0.0';
+const VERSION='1.1.0';
 const scope=new URL(self.registration.scope);
 const PREFIX='millionaire-831-'+scope.pathname+'-';
 const CACHE=PREFIX+VERSION;

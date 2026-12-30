@@ -110,6 +110,21 @@ main:has(.intro) .pwa-tools{display:flex}
 .pwa-status:empty{display:none}
 main:not(:has(.intro)) .pwa-status{display:none}
 @media(max-width:350px){.top{gap:4px}.top strong{font-size:10px}.top button{padding:5px 7px}.pwa-tools button{padding:7px 10px}}
+
+/* Sharing: available only on the welcome screen. */
+.top #leave{grid-column:1;grid-row:1}.top strong{grid-column:2;grid-row:1}.top #sound{grid-column:3;grid-row:1}
+.share-area{display:none;margin:0 auto 5px;text-align:center}
+main:has(.intro) .share-area{display:block}
+#share-game{color:#ffe8a0;border:1px solid #e8c878;background:#101441e8;font-size:15px;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+#share-dialog{width:min(420px,calc(100% - 24px));max-height:calc(100% - 28px);overflow:auto;border:1px solid #e8c878;border-radius:22px;padding:20px;box-shadow:0 12px 50px #000b;background:#141649;color:#fff;text-align:center}
+#share-dialog::backdrop{background:#020318cc}
+#share-dialog h2{color:#ffda69;margin:0 0 8px;font-size:22px}
+#share-dialog p{font-size:15px;line-height:1.4;margin:8px 0}
+#share-qr{display:block;width:min(240px,100%);height:auto;margin:14px auto;border-radius:6px;image-rendering:pixelated}
+#share-url{width:100%;border:1px solid #929eff88;border-radius:9px;padding:10px;font:14px Arial,sans-serif;background:#080b35;color:#fff;text-align:center}
+.share-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0 0}
+.share-actions button{border:1px solid #e8c878;color:#ffe9a4;font-size:14px;padding:8px 12px}
+#share-status{font-size:13px;color:#8afaff;min-height:1.1em}
 </style>
 </head>
 <body>
@@ -120,8 +135,17 @@ main:not(:has(.intro)) .pwa-status{display:none}
 <div class="pwa-tools"><button id="pwa-update" type="button">↻ Ενημέρωση</button><button id="pwa-install" type="button">↓ Εγκατάσταση</button></div>
 <p id="pwa-status" class="pwa-status" role="status" aria-live="polite"></p></div>
 <div class="frame"><div class="layout"><section id="panel" class="content" aria-label="Παιχνίδι"></section><aside class="ladder-wrap"><div id="ladder" class="ladder" aria-label="Κλίμακα επάθλων"></div></aside></div></div>
+<div class="share-area"><button id="share-game" type="button" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6"/><rect x="15" y="3" width="6" height="6"/><rect x="3" y="15" width="6" height="6"/><path d="M15 15h3v3h3v3h-6v-6M12 3v6M3 12h6M12 12h3M21 12v3M12 18v3"/></svg> Κοινοποίηση παιχνιδιού</button></div>
 <div class="bottom"><span>Εσπερινό ΕΠΑΛ Πλατανιά · Εικονικά έπαθλα</span></div>
 </main>
+<dialog id="share-dialog" aria-labelledby="share-title">
+<h2 id="share-title">Κοινοποίηση παιχνιδιού</h2>
+<p>Σάρωσε το QR από άλλο κινητό ή στείλε τον σύνδεσμο.</p>
+<img id="share-qr" width="492" height="492" alt="QR για το παιχνίδι Ο Εκατομμυριούχος των Γνώσεων" src="data:image/png;base64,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">
+<input id="share-url" type="url" readonly aria-label="Σύνδεσμος παιχνιδιού" value="https://panagiotisgiak-chatgpt.github.io/ekatommyriouxos/">
+<div class="share-actions"><button type="button" id="share-native" hidden>Κοινοποίηση</button><button type="button" id="share-copy">Αντιγραφή συνδέσμου</button><button type="button" id="share-close">Κλείσιμο</button></div>
+<p id="share-status" role="status" aria-live="polite"></p>
+</dialog>
 <script>
 'use strict';
 const CATEGORIES=["Διάστημα – Αστρονομία","Γεωγραφία","Ιστορία","Επιστήμες","Ελλάδα – Αρχαιότητα","Τεχνολογία","Ιατρική – Ανθρώπινο σώμα","Καθημερινές γνώσεις","Ζωολογία","Λεξικολογία – Ετυμολογία","Μαγειρική","Μηχανική – Αυτοκινητοβιομηχανία","Αθλητισμός – Ρεκόρ","Κινηματογράφος – Μουσική","Τέχνες – Αρχιτεκτονική"];
